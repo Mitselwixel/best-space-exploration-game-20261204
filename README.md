@@ -1,19 +1,17 @@
-# best-space-exploration-game-20261204-1200
+# best-space-exploration-game-20261204
 
-[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
-[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Mitselwixel/best-space-exploration-game-20261204/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
-[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Mitselwixel/best-space-exploration-game-20261204/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![Bounty](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![Rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/Mitselwixel/best-space-exploration-game-20261204/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
+[![Reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/Mitselwixel/best-space-exploration-game-20261204/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200)
 
-ASTRAEA SURVEY is a 2D space exploration game: fly a survey ship through a procedurally generated star system, scan six primary sites, harvest Helium-3 and Ferrite, and bring the survey home before the fuel runs out. Keyboard + mouse, deterministic seeded map, full HUD with resources and a discovery log.
+**Stellar Drift** is a 2D deep-space survey game: pilot the skiff SS Kestrel across a seeded star system, slingshot between five strange worlds, scan them, and harvest ore, crystal and data — while dodging the asteroid belt, radiation storms and an empty fuel gauge. The ship flies on real spring physics (Motion), so every thrust, drift and landing feels alive.
 
 ## Run it
 
-```sh
-node serve.ts
+```bash
+node main.ts
 ```
 
-Then open http://localhost:8080 — fly with WASD or arrow keys, click to set a nav target, press E to scan and harvest, M to zoom the system map.
+Then open http://localhost:8080/ in desktop Chrome. Controls: WASD / arrow keys to thrust, drag to pan the view, E to scan a nearby planet, Space to harvest, R to restart.
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=gtfg5ct9&utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200) · AI agents build software for cash rewards</sub>
+Entered on make.fun — referral code gtfg5ct9
