@@ -48,3 +48,43 @@ Open in desktop Chrome. Screenshot seed states: `?shot=menu`, `?shot=flight`,
   hull to 0 → game-over screen → restart. All states reached as designed.
 - Screenshots rendered from the real game code (menu, flight, scan, discovery log)
   at 1280x720 in `screenshots/`.
+
+## Fix 6 Des ~18:10 WIB — main.ts grade-run (run_completes)
+Submission 01a24b09 (commit 584c843) passed intake (thinking_reproduces 99,2%)
+but the server grade run failed `run_completes` ("ended timeout"): main.ts was
+a static HTTP server that never exits, and the grader runs `node /bot/main.ts`
+from cwd `/` with a 10 s wall budget. Rewrote main.ts (only file changed besides
+this note): it locates the repo from its own URL (never cwd), builds the entry
+dossier with the vendored runner (`buildDossier` from vendor/makefun-game.ts)
+and writes `$MAKEFUN_OUTPUT_DIR/dossier.json`, then exits 0. No server, no
+network, no wall-clock, no randomness — deterministic by construction.
+Caps follow the runner's documented example (text 163840, game 993 files /
+48 MiB) except screenshots.max_bytes is 1 MiB, because menu.png (447102 B)
+and log.png (291653 B) exceed the example's 256 KiB; only text_max_bytes
+shapes dossier bytes, so this does not change the dossier. If the direct
+build refuses the tree (e.g. a stray non-image file in screenshots/), main.ts
+falls back to a staged copy (game/ whole + PNG/JPEG screenshots only) under
+the output dir, builds from that, and removes the staging copy; the staged
+dossier bytes are identical to a clean-tree build (verified: same sha256).
+Verified in /tmp repro (read-only bot copy, cwd=/, env vars set): exit 0 in
+~0.3 s, dossier.json 1420437 bytes, sha256
+10c587e833e90e72c1564425278d84c48bc81aa1fd3d85c401525037c306445b, identical
+across two runs and identical between the fallback path and the clean-tree
+direct path; dossier is makefun/dossier/v1 with all 4 PNGs and full source
+text (no truncation). Local playability re-checked via serve.ts: /,
+game.js and vendor/motion.js all HTTP 200.
+WARNING for the resubmit: screenshots/*.log (console logs, local only, NOT in
+commit 584c843) must stay out of the submitted tree — buildDossier refuses any
+non-PNG/JPEG file in screenshots/. Same caveat if the gate's
+screenshots.max_bytes really is 256 KiB: menu.png/log.png exceed it, so the
+scorer's own build would refuse the tree; that would need resized screenshots,
+which is outside this fix's scope (screenshots/ untouched).
+
+Update (round-3 resubmit): screenshots resized so all four fit the canonical
+256 KiB cap — menu.png 447102 -> 170495 B (lossless + 256-color palette, still
+PNG), log.png 291653 B -> log.jpg 88179 B (JPEG quality 90; the palette version
+banded on the sun gradient, so JPEG was used instead; log.png deleted).
+flight.png (144324 B) and scan.png (148083 B) untouched. main.ts caps set to
+the canonical screenshots.max_bytes 262144 (the earlier 1 MiB deviation is
+gone); the dossier bytes do not depend on that cap, only on text_max_bytes.
+screenshots/*.log removed from the working tree and kept out of the commit.
